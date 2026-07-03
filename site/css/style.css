@@ -169,6 +169,11 @@ ul { list-style: none; }
   height: 100%;
 }
 .hero__inner { position: relative; z-index: 2; max-width: 900px; }
+.hero__ctas .btn {
+  height: 3.6rem;
+  padding: 0 2.1rem;
+  font-size: 1.03rem;
+}
 .hero__eyebrow {
   font-size: 0.82rem;
   font-weight: 600;
@@ -226,6 +231,23 @@ ul { list-style: none; }
 @media (max-width: 600px) {
   .hero__pillars { flex-wrap: wrap; gap: 0.5rem 0.7rem; font-size: 0.72rem; letter-spacing: 0.18em; padding: 0 1rem; }
 }
+/* wide screens: editorial split — copy on the left, brain breathing on the right */
+@media (min-width: 960px) {
+  .hero { justify-content: flex-start; text-align: left; }
+  .hero__inner {
+    max-width: var(--wrap);
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 3rem);
+  }
+  .hero__eyebrow { margin-bottom: 1.6rem; }
+  .hero__title { max-width: 8.5em; }
+  .hero__im { margin-left: 0.1em; }
+  .hero__sub { margin: 0 0 2.5rem; max-width: 26em; }
+  .hero__ctas { justify-content: flex-start; margin-bottom: 3rem; }
+  .hero__pillars { justify-content: flex-start; }
+}
+
 .hero__scrollcue {
   position: absolute;
   bottom: 2.2rem;

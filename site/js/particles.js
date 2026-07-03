@@ -151,6 +151,16 @@
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+
+    // wide screens use a split composition: copy left, brain right
+    if (!isMobile && w >= 960 && camera.aspect > 1.15) {
+      var visW = 2 * camera.position.z * Math.tan((camera.fov / 2) * Math.PI / 180) * camera.aspect;
+      group.position.x = visW * 0.235;
+      group.position.y = 0.4;
+    } else {
+      group.position.x = 0;
+      group.position.y = isMobile ? 1.6 : 0;
+    }
   }
   window.addEventListener("resize", resize);
   resize();
