@@ -4,7 +4,7 @@
     {
       "name": "site",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["-y", "serve", "site", "-l", "3737"],
+      "runtimeArgs": ["-y", "serve", ".", "-l", "3737"],
       "port": 3737
     }
   ]
