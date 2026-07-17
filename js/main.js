@@ -173,78 +173,65 @@ mm.add("(prefers-reduced-motion: reduce)", function () {
   gsap.set(".reveal, .story-card, .values__item, .languages__script, .contact__actions", { clearProps: "all", autoAlpha: 1 });
 });
 
-/* ---------- ambient sound — generated live, off by default ----------
-   A soft three-note pad (C major, low register) with a slow breathing
-   swell. No audio file, no licensing, nothing loads until asked. */
+/* ---------- ambient sound — real track, off by default ----------
+   Plays assets/ambient.mp3 with a gentle fade in/out. Nothing loads
+   until asked (preload="none"). */
 (function () {
   var btn = document.getElementById("audio-toggle");
   if (!btn) return;
 
-  var ctx = null, master = null, lfo = null, nodes = [];
+  var audio = null, fadeTimer = null;
   var playing = false;
 
-  function buildPad() {
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-    master = ctx.createGain();
-    master.gain.value = 0;
-    var lowpass = ctx.createBiquadFilter();
-    lowpass.type = "lowpass";
-    lowpass.frequency.value = 720;
-    master.connect(lowpass).connect(ctx.destination);
+  function buildAudio() {
+    audio = new Audio("assets/ambient.mp3");
+    audio.loop = true;
+    audio.preload = "none";
+    audio.volume = 0;
+  }
 
-    // slow breathing swell on the master gain (~10s cycle)
-    lfo = ctx.createOscillator();
-    var lfoGain = ctx.createGain();
-    lfo.frequency.value = 0.1;
-    lfoGain.gain.value = 0.014;
-    lfo.connect(lfoGain).connect(master.gain);
-    lfo.start();
+  function fadeTo(target, seconds, onDone) {
+    clearInterval(fadeTimer);
+    var step = (target - audio.volume) / (seconds * 20);
+    fadeTimer = setInterval(function () {
+      var next = audio.volume + step;
+      if ((step > 0 && next >= target) || (step < 0 && next <= target)) {
+        audio.volume = target;
+        clearInterval(fadeTimer);
+        if (onDone) onDone();
+      } else {
+        audio.volume = next;
+      }
+    }, 50);
+  }
 
-    // C3 – G3 – E4, slightly detuned pairs for warmth
-    [[130.81, 0.030], [196.0, 0.022], [329.63, 0.010]].forEach(function (n) {
-      [-4, 4].forEach(function (detune) {
-        var osc = ctx.createOscillator();
-        var g = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = n[0];
-        osc.detune.value = detune;
-        g.gain.value = n[1];
-        osc.connect(g).connect(master);
-        osc.start();
-        nodes.push(osc);
-      });
-    });
+  function setButton(state) {
+    btn.classList.toggle("is-playing", state);
+    btn.setAttribute("aria-pressed", String(state));
+    btn.querySelector(".icon-play").style.display = state ? "none" : "";
+    btn.querySelector(".icon-pause").style.display = state ? "" : "none";
+    btn.querySelector(".music__toggle-label").textContent = state ? "Pause the sound" : "Listen while you read";
   }
 
   btn.addEventListener("click", function () {
-    if (!ctx) buildPad();
-    if (ctx.state === "suspended") ctx.resume();
+    if (!audio) buildAudio();
 
     playing = !playing;
-    var now = ctx.currentTime;
-    master.gain.cancelScheduledValues(now);
-    master.gain.setValueAtTime(master.gain.value, now);
-    master.gain.linearRampToValueAtTime(playing ? 0.05 : 0, now + (playing ? 2.5 : 1.2));
-
-    btn.classList.toggle("is-playing", playing);
-    btn.setAttribute("aria-pressed", String(playing));
-    btn.querySelector(".icon-play").style.display = playing ? "none" : "";
-    btn.querySelector(".icon-pause").style.display = playing ? "" : "none";
-    btn.querySelector(".music__toggle-label").textContent = playing ? "Pause the sound" : "Listen while you read";
+    if (playing) {
+      audio.play();
+      fadeTo(0.7, 2.5);
+    } else {
+      fadeTo(0, 1.2, function () { audio.pause(); });
+    }
+    setButton(playing);
   });
 
   // pause politely when the tab is hidden
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden && ctx && playing) {
-      var now = ctx.currentTime;
-      master.gain.cancelScheduledValues(now);
-      master.gain.linearRampToValueAtTime(0, now + 0.4);
+    if (document.hidden && audio && playing) {
       playing = false;
-      btn.classList.remove("is-playing");
-      btn.setAttribute("aria-pressed", "false");
-      btn.querySelector(".icon-play").style.display = "";
-      btn.querySelector(".icon-pause").style.display = "none";
-      btn.querySelector(".music__toggle-label").textContent = "Listen while you read";
+      fadeTo(0, 0.4, function () { audio.pause(); });
+      setButton(false);
     }
   });
 })();
