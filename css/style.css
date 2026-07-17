@@ -465,13 +465,24 @@ ul { list-style: none; }
 .door__sub { grid-area: sub; font-size: 0.92rem; color: var(--muted); }
 .door__chevron {
   grid-area: chevron;
-  width: 12px; height: 12px;
-  border-right: 2px solid var(--forest);
-  border-bottom: 2px solid var(--forest);
-  transform: rotate(45deg);
-  transition: transform 0.35s ease;
+  position: relative;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 6px 16px -6px rgba(224, 122, 47, 0.55);
+  transition: transform 0.35s ease, background-color 0.3s ease;
 }
-.door[open] .door__chevron { transform: rotate(-135deg); }
+.door__chevron::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 10px; height: 10px;
+  border-right: 2.5px solid #fff;
+  border-bottom: 2.5px solid #fff;
+  transform: translate(-50%, -68%) rotate(45deg);
+}
+.door summary:hover .door__chevron { transform: scale(1.1); }
+.door[open] .door__chevron { transform: rotate(180deg); background: var(--forest); }
 .door__list { padding: 0 1.75rem 1.6rem 4.3rem; display: grid; gap: 0.4rem; }
 .door__list li {
   position: relative;
