@@ -275,7 +275,7 @@ ul { list-style: none; }
 }
 
 /* ---------- 2 · story deck ---------- */
-.stories { padding: clamp(4rem, 8vh, 6rem) 0; }
+.stories { padding: clamp(2.5rem, 5vh, 3.5rem) 0; }
 .stories__pin {
   min-height: 100svh;
   display: flex;
@@ -349,7 +349,7 @@ ul { list-style: none; }
 .stories__pin.is-stacked .stories__hint { opacity: 0.7; }
 
 /* ---------- 3 · about ---------- */
-.about { padding: clamp(5rem, 12vh, 9rem) 0; background: var(--ivory-2); }
+.about { padding: clamp(3.5rem, 7vh, 5rem) 0; background: var(--ivory-2); }
 .about__grid {
   display: grid;
   grid-template-columns: minmax(280px, 420px) 1fr;
@@ -396,7 +396,7 @@ ul { list-style: none; }
 }
 
 /* ---------- 4 · values ---------- */
-.values { padding: clamp(5rem, 12vh, 9rem) 0; text-align: center; }
+.values { padding: clamp(3.5rem, 7vh, 5rem) 0; text-align: center; }
 .values .eyebrow, .values .section-title { text-align: center; }
 .values__row {
   display: flex;
@@ -426,7 +426,7 @@ ul { list-style: none; }
 .values__item p { font-size: 0.92rem; color: var(--muted); line-height: 1.6; max-width: 22em; margin: 0 auto; }
 
 /* ---------- 5 · services ---------- */
-.services { padding: clamp(5rem, 12vh, 9rem) 0; background: var(--ivory-2); }
+.services { padding: clamp(3.5rem, 7vh, 5rem) 0; background: var(--ivory-2); }
 .services__hint { color: var(--muted); margin-bottom: 3rem; }
 .doors { display: grid; gap: 1rem; max-width: 900px; }
 .door {
@@ -508,7 +508,7 @@ ul { list-style: none; }
 /* ---------- 6 · music ---------- */
 .music {
   position: relative;
-  padding: clamp(6rem, 15vh, 11rem) 0;
+  padding: clamp(4rem, 9vh, 6rem) 0;
   background: var(--forest);
   color: var(--ivory);
   overflow: hidden;
@@ -558,7 +558,7 @@ ul { list-style: none; }
 .music__hint { margin-top: 1.4rem; font-size: 0.85rem; color: rgba(247, 243, 234, 0.55); }
 
 /* ---------- 7 · languages ---------- */
-.languages { padding: clamp(5rem, 12vh, 9rem) 0; text-align: center; }
+.languages { padding: clamp(3.5rem, 7vh, 5rem) 0; text-align: center; }
 .languages__scripts { margin-top: 3rem; display: grid; gap: 1.4rem; }
 .languages__script {
   font-family: var(--font-display), "Nirmala UI", serif;
@@ -571,7 +571,7 @@ ul { list-style: none; }
 
 /* ---------- 8 · contact ---------- */
 .contact {
-  padding: clamp(6rem, 15vh, 11rem) 0;
+  padding: clamp(4rem, 9vh, 6rem) 0;
   background: var(--navy);
   color: var(--ivory);
   text-align: center;
